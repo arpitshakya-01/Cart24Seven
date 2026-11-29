@@ -2,7 +2,6 @@ package EasyCart.Backend.controller;
 
 import EasyCart.Backend.entity.User;
 import EasyCart.Backend.repository.UserRepository;
-import EasyCart.Backend.service.EmailVerificationService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
@@ -20,15 +19,13 @@ import java.util.Map;
 public class AdminUserController {
     private final UserRepository users;
     private final PasswordEncoder encoder;
-    private final EmailVerificationService emailVerification;
 
     @Value("${app.bootstrap.admin-email:}")
     private String primaryAdminEmail;
 
-    public AdminUserController(UserRepository users, PasswordEncoder encoder, EmailVerificationService emailVerification) {
+    public AdminUserController(UserRepository users, PasswordEncoder encoder) {
         this.users = users;
         this.encoder = encoder;
-        this.emailVerification = emailVerification;
     }
 
     @GetMapping
@@ -57,10 +54,7 @@ public class AdminUserController {
         user.setEmail(email);
         user.setPassword(encoder.encode(password));
         user.setRole(role(body.get("role")));
-        user.setEmailVerified(false);
-        emailVerification.requireConfigured();
         User saved = users.save(user);
-        emailVerification.send(saved);
         return summary(saved);
     }
 
@@ -76,7 +70,6 @@ public class AdminUserController {
             }
             user.setName(body.get("name").trim());
         }
-        boolean emailChanged = false;
         if (body.containsKey("email")) {
             String email = normalizeEmail(body.get("email"));
             if (email.isBlank()) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Email cannot be empty.");
@@ -87,8 +80,7 @@ public class AdminUserController {
             if (!email.equalsIgnoreCase(user.getEmail()) && users.existsByEmail(email)) {
                 throw new ResponseStatusException(HttpStatus.CONFLICT, "Email already exists.");
             }
-            emailChanged = !email.equalsIgnoreCase(user.getEmail());
-            if (emailChanged) user.setEmail(email);
+            user.setEmail(email);
         }
         if (body.containsKey("role")) user.setRole(role(body.get("role")));
         if (body.containsKey("gstinStatus")) {
@@ -111,12 +103,7 @@ public class AdminUserController {
             }
             user.setPassword(encoder.encode(body.get("password")));
         }
-        if (emailChanged) {
-            emailVerification.requireConfigured();
-            user.setEmailVerified(false);
-        }
         User saved = users.save(user);
-        if (emailChanged) emailVerification.send(saved);
         return summary(saved);
     }
 
