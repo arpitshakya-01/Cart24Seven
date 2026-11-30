@@ -17,6 +17,8 @@ public class Product {
     private Double gstRate = 18.0;
     private String hsnCode;
     private boolean hsnVerified = false;
+    private String moderationStatus = "APPROVED";
+    private boolean deletedByAdmin = false;
     private Double mrp;
     private Double costPrice;
     private Double operatingCost;
@@ -53,6 +55,10 @@ public class Product {
     public void setHsnCode(String hsnCode) { this.hsnCode = hsnCode; }
     public boolean isHsnVerified() { return hsnVerified; }
     public void setHsnVerified(boolean hsnVerified) { this.hsnVerified = hsnVerified; }
+    public String getModerationStatus() { return moderationStatus; }
+    public void setModerationStatus(String moderationStatus) { this.moderationStatus = moderationStatus == null ? "PENDING" : moderationStatus.trim().toUpperCase(java.util.Locale.ROOT); }
+    public boolean isDeletedByAdmin() { return deletedByAdmin; }
+    public void setDeletedByAdmin(boolean deletedByAdmin) { this.deletedByAdmin = deletedByAdmin; }
     public Double getMrp() { return mrp; }
     public void setMrp(Double mrp) { this.mrp = mrp; }
     public Double getCostPrice() { return costPrice; }

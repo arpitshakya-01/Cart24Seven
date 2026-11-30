@@ -24,11 +24,11 @@ public class ProductRepository {
         Object categoryId = product.getCategory() == null ? null : product.getCategory().getId();
         Object[] values = values(product, categoryId);
         if (product.getId() == null) {
-            product.setId(jdbc.insert("INSERT INTO products (product_name,brand,description,image_url,price,base_price,gst_rate,hsn_code,hsn_verified,mrp,cost_price,operating_cost,platform_fee_percent,profit_margin_percent,rating,stock,discount,seller_email,category_id) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", values));
+            product.setId(jdbc.insert("INSERT INTO products (product_name,brand,description,image_url,price,base_price,gst_rate,hsn_code,hsn_verified,moderation_status,deleted_by_admin,mrp,cost_price,operating_cost,platform_fee_percent,profit_margin_percent,rating,stock,discount,seller_email,category_id) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", values));
         } else {
             Object[] updateValues = java.util.Arrays.copyOf(values, values.length + 1);
             updateValues[values.length] = product.getId();
-            if (jdbc.update("UPDATE products SET product_name=?,brand=?,description=?,image_url=?,price=?,base_price=?,gst_rate=?,hsn_code=?,hsn_verified=?,mrp=?,cost_price=?,operating_cost=?,platform_fee_percent=?,profit_margin_percent=?,rating=?,stock=?,discount=?,seller_email=?,category_id=? WHERE id=?", updateValues) == 0)
+            if (jdbc.update("UPDATE products SET product_name=?,brand=?,description=?,image_url=?,price=?,base_price=?,gst_rate=?,hsn_code=?,hsn_verified=?,moderation_status=?,deleted_by_admin=?,mrp=?,cost_price=?,operating_cost=?,platform_fee_percent=?,profit_margin_percent=?,rating=?,stock=?,discount=?,seller_email=?,category_id=? WHERE id=?", updateValues) == 0)
                 throw new EmptyResultDataAccessException("Product not found", 1);
         }
         if (product.getMedia() == null || product.getMedia().isEmpty()) {
@@ -41,7 +41,7 @@ public class ProductRepository {
 
     private Object[] values(Product p, Object categoryId) {
         return new Object[]{p.getProductName(),p.getBrand(),p.getDescription(),p.getImageUrl(),p.getPrice(),p.getBasePrice(),
-                p.getGstRate(),p.getHsnCode(),p.isHsnVerified(),p.getMrp(),p.getCostPrice(),p.getOperatingCost(),
+                p.getGstRate(),p.getHsnCode(),p.isHsnVerified(),p.getModerationStatus(),p.isDeletedByAdmin(),p.getMrp(),p.getCostPrice(),p.getOperatingCost(),
                 p.getPlatformFeePercent(),p.getProfitMarginPercent(),p.getRating(),p.getStock(),p.getDiscount(),p.getSellerEmail(),categoryId};
     }
 
@@ -81,6 +81,8 @@ public class ProductRepository {
         p.setGstRate(JdbcRepositorySupport.nullableDouble(row,"gst_rate"));
         p.setHsnCode(row.getString("hsn_code"));
         p.setHsnVerified(row.getBoolean("hsn_verified"));
+        p.setModerationStatus(row.getString("moderation_status"));
+        p.setDeletedByAdmin(row.getBoolean("deleted_by_admin"));
         p.setMrp(JdbcRepositorySupport.nullableDouble(row,"mrp"));
         p.setCostPrice(JdbcRepositorySupport.nullableDouble(row,"cost_price"));
         p.setOperatingCost(JdbcRepositorySupport.nullableDouble(row,"operating_cost"));

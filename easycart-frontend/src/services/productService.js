@@ -6,6 +6,7 @@ const asProduct = (p) => ({
     platformFeePercent: p.platformFeePercent ?? 8, profitMarginPercent: p.profitMarginPercent ?? 20,
     basePrice: p.basePrice, gstRate: p.gstRate ?? 18, hsnCode: p.hsnCode || "",
     hsnVerified: Boolean(p.hsnVerified),
+    moderationStatus: p.moderationStatus || "PENDING", deletedByAdmin: Boolean(p.deletedByAdmin),
     rating: p.rating, reviewCount: p.reviewCount || 0, stock: p.stock, discount: p.discount,
     media: (p.media || []).map((item) => ({ url: resolveProductImage(item.url), type: item.type || "IMAGE" })),
     category: p.category?.categoryName || p.category || "Electronics",
@@ -27,6 +28,7 @@ export const getAllProducts = async () => (await api.get("/products")).data.map(
 export const getAllProductsForAdmin = async () => (await api.get("/products/admin/all")).data.map(asProduct);
 export const getSellerProducts = async () => (await api.get("/seller/products")).data.map(asProduct);
 export const updateHsnVerification = async (id, verified) => (await api.patch(`/products/${id}/hsn-verification`, { verified })).data;
+export const updateProductModeration = async (id, status) => (await api.patch(`/products/${id}/moderation`, { status })).data;
 export const getProductById = async (id) => asProduct((await api.get("/products/" + id)).data);
 export const getProductForManagement = async (id) => asProduct((await api.get("/products/" + id + "/management")).data);
 export const addProduct = async (data) => (await api.post("/products", payload(data))).data;

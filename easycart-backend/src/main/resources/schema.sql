@@ -35,6 +35,8 @@ CREATE TABLE IF NOT EXISTS products (
   gst_rate DOUBLE NULL DEFAULT 18,
   hsn_code VARCHAR(20) NULL,
   hsn_verified BIT(1) NOT NULL DEFAULT b'0',
+  moderation_status VARCHAR(24) NOT NULL DEFAULT 'PENDING',
+  deleted_by_admin BIT(1) NOT NULL DEFAULT b'0',
   mrp DOUBLE NULL,
   cost_price DOUBLE NULL,
   operating_cost DOUBLE NULL,

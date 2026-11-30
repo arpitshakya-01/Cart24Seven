@@ -67,6 +67,7 @@ public class ProductController {
             requireSellerTaxProfile(authentication);
             product.setSellerEmail(authentication.getName());
             product.setHsnVerified(false);
+            product.setModerationStatus("PENDING");
         }
         product.setCategory(resolveCategory(product.getCategory()));
         Product saved = productService.addProduct(product);
@@ -76,6 +77,7 @@ public class ProductController {
     @PutMapping("/{id}")
     public ResponseEntity<ProductResponse> updateProduct(@PathVariable Long id, @RequestBody Product updated, Authentication authentication) {
         Product existing = productService.getProductById(id);
+        if (existing.isDeletedByAdmin()) throw new ResponseStatusException(HttpStatus.CONFLICT, "This product was deleted by an admin.");
         requireOwnerOrAdmin(existing, authentication);
         applyPricing(updated);
         updated.setImageUrl(normalizeImageUrl(updated.getImageUrl()));
@@ -92,9 +94,28 @@ public class ProductController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<String> deleteProduct(@PathVariable Long id, Authentication authentication) {
-        requireOwnerOrAdmin(productService.getProductById(id), authentication);
-        productService.deleteProduct(id);
+        Product product = productService.getProductById(id);
+        requireOwnerOrAdmin(product, authentication);
+        if (hasRole(authentication, "ADMIN") && product.getSellerEmail() != null && !product.getSellerEmail().isBlank()) {
+            product.setDeletedByAdmin(true);
+            productRepository.save(product);
+        } else {
+            productService.deleteProduct(id);
+        }
         return ResponseEntity.ok("Product deleted successfully");
+    }
+
+    @PatchMapping("/{id}/moderation")
+    public ProductResponse moderateProduct(@PathVariable Long id, @RequestBody java.util.Map<String, String> body, Authentication auth) {
+        if (!hasRole(auth, "ADMIN")) throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Only an admin can review products.");
+        Product product = productService.getProductById(id);
+        if (product.getSellerEmail() == null || product.getSellerEmail().isBlank())
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Only seller products need moderation.");
+        String status = body.getOrDefault("status", "").trim().toUpperCase(java.util.Locale.ROOT);
+        if (!List.of("PENDING", "APPROVED", "REJECTED").contains(status))
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Product status must be PENDING, APPROVED, or REJECTED.");
+        product.setModerationStatus(status);
+        return new ProductResponse(productRepository.save(product));
     }
 
     @PatchMapping("/{id}/hsn-verification")
@@ -143,9 +164,10 @@ public class ProductController {
     }
 
     private boolean isApprovedListing(Product product) {
+        if (product.isDeletedByAdmin()) return false;
         if (product.getSellerEmail() == null || product.getSellerEmail().isBlank()) return true;
         return userRepository.findByEmailIgnoreCase(product.getSellerEmail())
-                .map(user -> "VERIFIED".equalsIgnoreCase(user.getGstinStatus()) && product.isHsnVerified())
+                .map(user -> "APPROVED".equalsIgnoreCase(product.getModerationStatus()) && "VERIFIED".equalsIgnoreCase(user.getGstinStatus()) && product.isHsnVerified())
                 .orElse(false);
     }
 
