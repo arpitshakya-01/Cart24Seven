@@ -28,7 +28,7 @@ CREATE TABLE IF NOT EXISTS products (
   id BIGINT NOT NULL AUTO_INCREMENT,
   product_name VARCHAR(255) NOT NULL,
   brand VARCHAR(255) NULL,
-  description VARCHAR(1000) NULL,
+  description VARCHAR(2000) NULL,
   image_url VARCHAR(2048) NULL,
   price DOUBLE NULL,
   base_price DOUBLE NULL,

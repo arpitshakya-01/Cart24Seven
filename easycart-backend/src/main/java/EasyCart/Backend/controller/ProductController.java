@@ -60,6 +60,7 @@ public class ProductController {
 
     @PostMapping
     public ResponseEntity<ProductResponse> addProduct(@RequestBody Product product, Authentication authentication) {
+        validateDescription(product.getDescription());
         applyPricing(product);
         product.setImageUrl(normalizeImageUrl(product.getImageUrl()));
         product.setMedia(normalizeMedia(product.getMedia()));
@@ -76,6 +77,7 @@ public class ProductController {
 
     @PutMapping("/{id}")
     public ResponseEntity<ProductResponse> updateProduct(@PathVariable Long id, @RequestBody Product updated, Authentication authentication) {
+        validateDescription(updated.getDescription());
         Product existing = productService.getProductById(id);
         if (existing.isDeletedByAdmin()) throw new ResponseStatusException(HttpStatus.CONFLICT, "This product was deleted by an admin.");
         requireOwnerOrAdmin(existing, authentication);
@@ -161,6 +163,11 @@ public class ProductController {
         } catch (IllegalArgumentException ex) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, ex.getMessage());
         }
+    }
+
+    private void validateDescription(String description) {
+        if (description != null && description.length() > 2000)
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Product description cannot exceed 2000 characters.");
     }
 
     private boolean isApprovedListing(Product product) {
