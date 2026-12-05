@@ -13,8 +13,15 @@ export const AuthProvider = ({ children }) => {
 
     useEffect(() => {
         const expireSession = () => setUser(null);
+        const refreshSession = () => setUser(getCurrentUser());
         window.addEventListener("easycart:unauthorized", expireSession);
-        return () => window.removeEventListener("easycart:unauthorized", expireSession);
+        window.addEventListener("pageshow", refreshSession);
+        window.addEventListener("storage", refreshSession);
+        return () => {
+            window.removeEventListener("easycart:unauthorized", expireSession);
+            window.removeEventListener("pageshow", refreshSession);
+            window.removeEventListener("storage", refreshSession);
+        };
     }, []);
 
     const login = async (credentials) => {

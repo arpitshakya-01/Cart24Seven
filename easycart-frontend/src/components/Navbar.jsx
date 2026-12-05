@@ -53,7 +53,7 @@ function Navbar() {
         setShowSuggestions(false);
         navigate("/search?q=" + encodeURIComponent(term));
     };
-    const handleLogout = () => { logout(); navigate("/login"); };
+    const handleLogout = () => { logout(); navigate("/login", { replace: true }); };
     const searchHref = "/search?q=" + encodeURIComponent(search.trim());
 
     return <nav className="sticky top-0 z-50 w-full bg-[#111111] text-white shadow-lg"><div className="mx-auto w-full max-w-screen-2xl px-3 sm:px-6"><div className="flex min-h-20 flex-wrap items-center justify-between gap-3 py-3 2xl:flex-nowrap">
