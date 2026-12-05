@@ -207,7 +207,7 @@ public class ProductController {
                 if (uri.getHost() == null || uri.getHost().isBlank()) throw new IllegalArgumentException();
                 return uri.toASCIIString();
             } catch (IllegalArgumentException ex) {
-                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Enter a valid direct HTTP or HTTPS image URL.");
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Enter a valid direct HTTP or HTTPS media URL.");
             }
         }
         if (source.startsWith("/uploads/")) return source;
