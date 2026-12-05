@@ -62,6 +62,8 @@ public class ProductController {
     public ResponseEntity<ProductResponse> addProduct(@RequestBody Product product, Authentication authentication) {
         validateDescription(product.getDescription());
         applyPricing(product);
+        product.setDeleted(false);
+        product.setDeletedByAdmin(false);
         product.setImageUrl(normalizeImageUrl(product.getImageUrl()));
         product.setMedia(normalizeMedia(product.getMedia()));
         if (hasRole(authentication, "SELLER")) {
@@ -79,7 +81,7 @@ public class ProductController {
     public ResponseEntity<ProductResponse> updateProduct(@PathVariable Long id, @RequestBody Product updated, Authentication authentication) {
         validateDescription(updated.getDescription());
         Product existing = productService.getProductById(id);
-        if (existing.isDeletedByAdmin()) throw new ResponseStatusException(HttpStatus.CONFLICT, "This product was deleted by an admin.");
+        if (existing.isDeleted()) throw new ResponseStatusException(HttpStatus.CONFLICT, "Restore this product before editing it.");
         requireOwnerOrAdmin(existing, authentication);
         applyPricing(updated);
         updated.setImageUrl(normalizeImageUrl(updated.getImageUrl()));
@@ -98,19 +100,30 @@ public class ProductController {
     public ResponseEntity<String> deleteProduct(@PathVariable Long id, Authentication authentication) {
         Product product = productService.getProductById(id);
         requireOwnerOrAdmin(product, authentication);
-        if (hasRole(authentication, "ADMIN") && product.getSellerEmail() != null && !product.getSellerEmail().isBlank()) {
-            product.setDeletedByAdmin(true);
-            productRepository.save(product);
-        } else {
-            productService.deleteProduct(id);
-        }
-        return ResponseEntity.ok("Product deleted successfully");
+        if (product.isDeleted()) throw new ResponseStatusException(HttpStatus.CONFLICT, "This product is already in the product bin.");
+        product.setDeleted(true);
+        if (hasRole(authentication, "ADMIN") && product.getSellerEmail() != null && !product.getSellerEmail().isBlank()) product.setDeletedByAdmin(true);
+        productRepository.save(product);
+        return ResponseEntity.ok("Product moved to the product bin");
+    }
+
+    @PatchMapping("/{id}/restore")
+    public ResponseEntity<ProductResponse> restoreProduct(@PathVariable Long id, Authentication authentication) {
+        Product product = productService.getProductById(id);
+        requireOwnerOrAdmin(product, authentication);
+        if (!product.isDeleted()) throw new ResponseStatusException(HttpStatus.CONFLICT, "This product is not in the product bin.");
+        if (product.isDeletedByAdmin() && !hasRole(authentication, "ADMIN"))
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Only an admin can restore a product removed by an admin.");
+        product.setDeleted(false);
+        product.setDeletedByAdmin(false);
+        return ResponseEntity.ok(new ProductResponse(productRepository.save(product)));
     }
 
     @PatchMapping("/{id}/moderation")
     public ProductResponse moderateProduct(@PathVariable Long id, @RequestBody java.util.Map<String, String> body, Authentication auth) {
         if (!hasRole(auth, "ADMIN")) throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Only an admin can review products.");
         Product product = productService.getProductById(id);
+        if (product.isDeleted()) throw new ResponseStatusException(HttpStatus.CONFLICT, "Restore this product before changing its review status.");
         if (product.getSellerEmail() == null || product.getSellerEmail().isBlank())
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Only seller products need moderation.");
         String status = body.getOrDefault("status", "").trim().toUpperCase(java.util.Locale.ROOT);
@@ -124,6 +137,7 @@ public class ProductController {
     public ProductResponse verifyHsn(@PathVariable Long id, @RequestBody java.util.Map<String, Boolean> body, Authentication auth) {
         if (!hasRole(auth, "ADMIN")) throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Only an admin can verify HSN codes.");
         Product product = productService.getProductById(id);
+        if (product.isDeleted()) throw new ResponseStatusException(HttpStatus.CONFLICT, "Restore this product before changing its HSN verification.");
         boolean verified = Boolean.TRUE.equals(body.get("verified"));
         if (verified && (product.getHsnCode() == null || product.getHsnCode().isBlank()))
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Add an HSN code before verifying it.");
@@ -171,7 +185,7 @@ public class ProductController {
     }
 
     private boolean isApprovedListing(Product product) {
-        if (product.isDeletedByAdmin()) return false;
+        if (product.isDeleted()) return false;
         if (product.getSellerEmail() == null || product.getSellerEmail().isBlank()) return true;
         return userRepository.findByEmailIgnoreCase(product.getSellerEmail())
                 .map(user -> "APPROVED".equalsIgnoreCase(product.getModerationStatus()) && "VERIFIED".equalsIgnoreCase(user.getGstinStatus()) && product.isHsnVerified())

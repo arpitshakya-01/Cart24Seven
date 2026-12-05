@@ -6,7 +6,7 @@ const asProduct = (p) => ({
     platformFeePercent: p.platformFeePercent ?? 8, profitMarginPercent: p.profitMarginPercent ?? 20,
     basePrice: p.basePrice, gstRate: p.gstRate ?? 18, hsnCode: p.hsnCode || "",
     hsnVerified: Boolean(p.hsnVerified),
-    moderationStatus: p.moderationStatus || "PENDING", deletedByAdmin: Boolean(p.deletedByAdmin),
+    moderationStatus: p.moderationStatus || "PENDING", deletedByAdmin: Boolean(p.deletedByAdmin), deleted: Boolean(p.deleted),
     rating: p.rating, reviewCount: p.reviewCount || 0, stock: p.stock, discount: p.discount,
     media: (p.media || []).map((item) => ({ url: resolveProductImage(item.url), type: item.type || "IMAGE" })),
     category: p.category?.categoryName || p.category || "Electronics",
@@ -34,6 +34,7 @@ export const getProductForManagement = async (id) => asProduct((await api.get("/
 export const addProduct = async (data) => (await api.post("/products", payload(data))).data;
 export const updateProduct = async (id, data) => (await api.put("/products/" + id, payload(data))).data;
 export const deleteProduct = async (id) => { await api.delete("/products/" + id); };
+export const restoreProduct = async (id) => (await api.patch(`/products/${id}/restore`)).data;
 export const getProductReviews = async (id) => (await api.get(`/reviews/products/${id}`)).data;
 export const submitProductReview = async (id, review) => (await api.post(`/reviews/products/${id}`, review)).data;
 export const uploadProductMedia = async (files) => {

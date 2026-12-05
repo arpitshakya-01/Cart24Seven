@@ -19,6 +19,7 @@ public class Product {
     private boolean hsnVerified = false;
     private String moderationStatus = "APPROVED";
     private boolean deletedByAdmin = false;
+    private boolean deleted = false;
     private Double mrp;
     private Double costPrice;
     private Double operatingCost;
@@ -59,6 +60,8 @@ public class Product {
     public void setModerationStatus(String moderationStatus) { this.moderationStatus = moderationStatus == null ? "PENDING" : moderationStatus.trim().toUpperCase(java.util.Locale.ROOT); }
     public boolean isDeletedByAdmin() { return deletedByAdmin; }
     public void setDeletedByAdmin(boolean deletedByAdmin) { this.deletedByAdmin = deletedByAdmin; }
+    public boolean isDeleted() { return deleted; }
+    public void setDeleted(boolean deleted) { this.deleted = deleted; }
     public Double getMrp() { return mrp; }
     public void setMrp(Double mrp) { this.mrp = mrp; }
     public Double getCostPrice() { return costPrice; }

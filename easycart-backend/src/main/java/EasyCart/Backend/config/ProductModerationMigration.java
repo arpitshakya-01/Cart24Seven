@@ -28,6 +28,12 @@ public class ProductModerationMigration {
                         statement.executeUpdate("ALTER TABLE products ADD COLUMN deleted_by_admin BIT(1) NOT NULL DEFAULT b'0'");
                     }
                 }
+                if (!hasColumn(connection, "deleted")) {
+                    try (var statement = connection.createStatement()) {
+                        statement.executeUpdate("ALTER TABLE products ADD COLUMN deleted BIT(1) NOT NULL DEFAULT b'0'");
+                        statement.executeUpdate("UPDATE products SET deleted=b'1' WHERE deleted_by_admin=b'1'");
+                    }
+                }
             }
         };
     }

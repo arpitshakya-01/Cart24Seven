@@ -37,6 +37,7 @@ CREATE TABLE IF NOT EXISTS products (
   hsn_verified BIT(1) NOT NULL DEFAULT b'0',
   moderation_status VARCHAR(24) NOT NULL DEFAULT 'PENDING',
   deleted_by_admin BIT(1) NOT NULL DEFAULT b'0',
+  deleted BIT(1) NOT NULL DEFAULT b'0',
   mrp DOUBLE NULL,
   cost_price DOUBLE NULL,
   operating_cost DOUBLE NULL,

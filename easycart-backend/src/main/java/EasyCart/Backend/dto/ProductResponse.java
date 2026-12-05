@@ -18,6 +18,7 @@ public class ProductResponse {
     private boolean hsnVerified;
     private String moderationStatus;
     private boolean deletedByAdmin;
+    private boolean deleted;
     private Double mrp;
     private Double rating;
     private Integer stock;
@@ -40,6 +41,7 @@ public class ProductResponse {
         this.hsnVerified = product.isHsnVerified();
         this.moderationStatus = product.getModerationStatus();
         this.deletedByAdmin = product.isDeletedByAdmin();
+        this.deleted = product.isDeleted();
         this.mrp = product.getMrp() == null ? product.getPrice() : product.getMrp();
         this.rating = product.getRating();
         this.stock = product.getStock();
@@ -62,6 +64,7 @@ public class ProductResponse {
     public boolean isHsnVerified() { return hsnVerified; }
     public String getModerationStatus() { return moderationStatus; }
     public boolean isDeletedByAdmin() { return deletedByAdmin; }
+    public boolean isDeleted() { return deleted; }
     public Double getMrp() { return mrp; }
     public Double getRating() { return rating; }
     public Integer getStock() { return stock; }
