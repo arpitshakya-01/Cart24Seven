@@ -28,7 +28,7 @@ function Login() {
                 <label className="block font-semibold text-[#111111]">Password<input type="password" name="password" autoComplete="current-password" placeholder="Password" value={formData.password} onChange={e=>setFormData({...formData,password:e.target.value})} className="mt-2 w-full rounded-xl border border-gray-300 p-3 outline-none focus:border-[#d6a900] focus:ring-2 focus:ring-[#FFD21F]" required/></label>
                 <button type="submit" disabled={loading} className="w-full rounded-xl bg-[#FFD21F] py-3 font-bold text-[#111111] transition hover:bg-[#E8B900] disabled:opacity-50">{loading?"Signing in…":adminPortal?"Sign in to Admin":"Login"}</button>
             </form>
-            <div className="mt-6 space-y-3 text-center"><p className="text-gray-600">Need a buyer account? <Link to="/register" className="font-semibold text-[#6f5500] underline">Register</Link></p>{!adminPortal&&<Link to="/admin/login" className="inline-block font-semibold text-[#6f5500] underline">Admin portal sign in</Link>}{adminPortal&&<Link to="/login" className="inline-block font-semibold text-[#6f5500] underline">Buyer sign in</Link>}</div>
+            <div className="mt-6 space-y-3 text-center"><p className="text-gray-600">{adminPortal ? "Are you a buyer? " : "Need a buyer account? "}<Link to="/register" className="font-semibold text-[#6f5500] underline">{adminPortal ? "Register as a buyer" : "Register"}</Link></p>{!adminPortal&&<Link to="/admin/login" className="inline-block font-semibold text-[#6f5500] underline">Admin portal sign in</Link>}{adminPortal&&<Link to="/login" className="inline-block font-semibold text-[#6f5500] underline">Buyer sign in</Link>}</div>
         </div></section></main>;
 }
 export default Login;
