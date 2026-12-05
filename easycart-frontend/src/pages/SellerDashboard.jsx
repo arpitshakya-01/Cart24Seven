@@ -12,11 +12,10 @@ const buyerVisibility = (product, gstinStatus) => {
     if (product.moderationStatus === "REJECTED") return { visible: false, label: "Not visible · rejected by admin" };
     const pendingChecks = [];
     if (gstinStatus !== "VERIFIED") pendingChecks.push("seller GSTIN review");
-    if (!product.hsnVerified) pendingChecks.push("HSN verification");
-    if (product.moderationStatus !== "APPROVED") pendingChecks.push("product approval");
+    if (!product.hsnCode?.trim()) pendingChecks.push("HSN code");
     return pendingChecks.length
         ? { visible: false, label: `Not visible · pending ${pendingChecks.join(", ")}` }
-        : { visible: true, label: "Visible to buyers" };
+        : { visible: true, label: product.moderationStatus === "APPROVED" ? "Visible to buyers" : "Visible to buyers · admin review pending" };
 };
 
 export default function SellerDashboard() {

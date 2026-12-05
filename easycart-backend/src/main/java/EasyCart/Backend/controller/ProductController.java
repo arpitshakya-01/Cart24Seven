@@ -68,6 +68,7 @@ public class ProductController {
         product.setMedia(normalizeMedia(product.getMedia()));
         if (hasRole(authentication, "SELLER")) {
             requireSellerTaxProfile(authentication);
+            validateSellerHsnCode(product.getHsnCode());
             product.setSellerEmail(authentication.getName());
             product.setHsnVerified(false);
             product.setModerationStatus("PENDING");
@@ -89,6 +90,7 @@ public class ProductController {
         if (!java.util.Objects.equals(existing.getHsnCode(), updated.getHsnCode())) existing.setHsnVerified(false);
         if (hasRole(authentication, "SELLER")) {
             requireSellerTaxProfile(authentication);
+            validateSellerHsnCode(updated.getHsnCode());
             updated.setSellerEmail(authentication.getName());
         }
         if (updated.getCategory() != null) updated.setCategory(resolveCategory(updated.getCategory()));
@@ -187,9 +189,16 @@ public class ProductController {
     private boolean isApprovedListing(Product product) {
         if (product.isDeleted()) return false;
         if (product.getSellerEmail() == null || product.getSellerEmail().isBlank()) return true;
+        if ("REJECTED".equalsIgnoreCase(product.getModerationStatus())) return false;
+        if (product.getHsnCode() == null || product.getHsnCode().isBlank()) return false;
         return userRepository.findByEmailIgnoreCase(product.getSellerEmail())
-                .map(user -> "APPROVED".equalsIgnoreCase(product.getModerationStatus()) && "VERIFIED".equalsIgnoreCase(user.getGstinStatus()) && product.isHsnVerified())
+                .map(user -> "VERIFIED".equalsIgnoreCase(user.getGstinStatus()))
                 .orElse(false);
+    }
+
+    private void validateSellerHsnCode(String hsnCode) {
+        if (hsnCode == null || hsnCode.isBlank())
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Enter the product HSN code before listing it.");
     }
 
     private void requireSellerTaxProfile(Authentication auth) {
