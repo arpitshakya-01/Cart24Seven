@@ -1,4 +1,5 @@
-import { Outlet, Routes, Route, Navigate } from "react-router-dom";
+import { Outlet, Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { useEffect } from "react";
 import { useAuth } from "../context/AuthContext";
 import Home from "../pages/Home";
 import SearchResults from "../pages/SearchResults";
@@ -36,8 +37,16 @@ function StorefrontAccess() {
     return <Outlet/>;
 }
 
+function ScrollToTop() {
+    const { pathname, search } = useLocation();
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, [pathname, search]);
+    return null;
+}
+
 function AppRoutes() {
-    return <div className="flex min-h-screen flex-col"><Navbar/><div className="flex-1"><Routes>
+    return <div className="flex min-h-screen flex-col"><ScrollToTop/><Navbar/><div className="flex-1"><Routes>
         <Route element={<StorefrontAccess/>}>
             <Route path="/" element={<><HeroSlider/><Home/></>}/>
             <Route path="/categories" element={<Categories/>}/><Route path="/search" element={<SearchResults/>}/>
