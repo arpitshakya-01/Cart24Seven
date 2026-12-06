@@ -84,4 +84,3 @@ class ProductBinControllerTest {
         return new UsernamePasswordAuthenticationToken(email, "", List.of(new SimpleGrantedAuthority("ROLE_" + role)));
     }
 }
-
