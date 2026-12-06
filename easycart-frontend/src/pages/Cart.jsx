@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Trash2, Plus, Minus, ShoppingCart, ShieldCheck, Truck, ArrowRight, RefreshCw } from "lucide-react";
+import { Trash2, Plus, Minus, ShoppingCart, ShieldCheck, Truck, ArrowRight } from "lucide-react";
 import { useCart } from "../context/CartContext";
 import { calculateDeliveryCharge } from "../utils/deliveryCharge";
 

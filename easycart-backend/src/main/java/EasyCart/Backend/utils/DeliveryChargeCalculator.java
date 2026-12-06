@@ -22,17 +22,4 @@ public final class DeliveryChargeCalculator {
                 : BigDecimal.ZERO.setScale(2);
     }
 
-    public static void main(String[] args) {
-        BigDecimal[] sampleAmounts = {
-                new BigDecimal("0.00"),
-                new BigDecimal("498.99"),
-                new BigDecimal("499.00"),
-                new BigDecimal("750.00")
-        };
-
-        for (BigDecimal amount : sampleAmounts) {
-            System.out.printf("Order: ₹%s -> Delivery: ₹%s%n",
-                    amount.toPlainString(), calculateDeliveryCharge(amount).toPlainString());
-        }
-    }
 }

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
-import { ArrowRight, Check, ChevronDown, Filter, RotateCcw, Tag } from "lucide-react";
+import { useSearchParams } from "react-router-dom";
+import { Check, ChevronDown, Filter, RotateCcw, Tag } from "lucide-react";
 import ProductCard from "../components/ProductCard";
 import { useProducts } from "../context/ProductContext";
 import { productCategory } from "../utils/productSearch";

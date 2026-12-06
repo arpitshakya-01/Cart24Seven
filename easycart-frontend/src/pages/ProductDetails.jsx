@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, Check, Heart, PackageCheck, ShieldCheck, ShoppingCart, Star, Truck } from "lucide-react";
+import { ArrowLeft, Check, Heart, PackageCheck, ShieldCheck, ShoppingCart, Truck } from "lucide-react";
 import { getProductById, getProductReviews } from "../services/productService";
 import { useCart } from "../context/CartContext";
 import { useWishlist } from "../context/WishlistContext";

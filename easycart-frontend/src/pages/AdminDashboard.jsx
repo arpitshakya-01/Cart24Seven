@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
-    Activity, ArrowDownRight, ArrowRight, ArrowUpRight, BarChart3, Box, Boxes,
+    Activity, ArrowDownRight, ArrowRight, ArrowUpRight, BarChart3, Boxes,
     CircleAlert, ClipboardList, Download, LayoutDashboard, Package, Plus,
     Search, Settings, ShieldCheck, ShoppingBag, ShoppingCart, Star, Users, UserRound,
 } from "lucide-react";

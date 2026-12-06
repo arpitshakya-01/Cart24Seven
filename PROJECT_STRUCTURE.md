@@ -1,30 +1,13 @@
 # Project Folder and File Chart
 
-This chart lists the project files and folders. Generated build output, installed dependencies, and IDE metadata are omitted. Uploaded media files are listed by filename.
+This chart reflects the checked-in project tree. Build output, installed dependencies, IDE metadata, and uploaded media filenames are omitted.
 
 ```text
-Ecommerce Project using Java/
+Cart24Seven/
 ├── .github/
-│   └── modernize/
-│       └── java-upgrade/
-│           ├── hooks/
-│           │   ├── scripts/
-│           │   │   ├── recordToolUse.ps1
-│           │   │   └── recordToolUse.sh
-│           │   └── 4d94e82e-0611-4ea1-8dd3-03bc2b2172b5.json
-│           └── .gitignore
+│   └── workflows/
+│       └── ci.yml
 ├── easycart-backend/
-│   ├── .github/
-│   │   └── modernize/
-│   │       └── java-upgrade/
-│   │           ├── 20260930171721/
-│   │           │   └── logs/
-│   │           │       └── 0.log
-│   │           ├── hooks/
-│   │           │   └── scripts/
-│   │           │       ├── recordToolUse.ps1
-│   │           │       └── recordToolUse.sh
-│   │           └── .gitignore
 │   ├── .mvn/
 │   │   └── wrapper/
 │   │       └── maven-wrapper.properties
@@ -35,8 +18,11 @@ Ecommerce Project using Java/
 │   │   │   │       └── Backend/
 │   │   │   │           ├── config/
 │   │   │   │           │   ├── AdminBootstrap.java
+│   │   │   │           │   ├── AsyncExecutionConfig.java
 │   │   │   │           │   ├── JwtFilter.java
 │   │   │   │           │   ├── JwtService.java
+│   │   │   │           │   ├── ProductDescriptionMigration.java
+│   │   │   │           │   ├── ProductModerationMigration.java
 │   │   │   │           │   ├── SecurityConfig.java
 │   │   │   │           │   └── WebConfig.java
 │   │   │   │           ├── controller/
@@ -44,22 +30,27 @@ Ecommerce Project using Java/
 │   │   │   │           │   ├── AuthController.java
 │   │   │   │           │   ├── BuyerProfileController.java
 │   │   │   │           │   ├── CartController.java
+│   │   │   │           │   ├── CatalogAnalyticsController.java
 │   │   │   │           │   ├── CategoryController.java
+│   │   │   │           │   ├── HealthServlet.java
 │   │   │   │           │   ├── HomeController.java
 │   │   │   │           │   ├── OrderController.java
 │   │   │   │           │   ├── ProductController.java
-│   │   │   │           │   ├── ProductPricing.java
 │   │   │   │           │   ├── ReviewController.java
 │   │   │   │           │   ├── SellerController.java
 │   │   │   │           │   └── UploadController.java
 │   │   │   │           ├── dto/
 │   │   │   │           │   ├── AuthResponse.java
+│   │   │   │           │   ├── CatalogSummary.java
 │   │   │   │           │   ├── CategoryDTO.java
+│   │   │   │           │   ├── DeliveryAddress.java
 │   │   │   │           │   ├── LoginRequest.java
 │   │   │   │           │   ├── ProductDTO.java
 │   │   │   │           │   ├── ProductResponse.java
 │   │   │   │           │   └── RegisterRequest.java
 │   │   │   │           ├── entity/
+│   │   │   │           │   ├── Admin.java
+│   │   │   │           │   ├── Buyer.java
 │   │   │   │           │   ├── Cart.java
 │   │   │   │           │   ├── CartItem.java
 │   │   │   │           │   ├── Category.java
@@ -68,6 +59,7 @@ Ecommerce Project using Java/
 │   │   │   │           │   ├── Product.java
 │   │   │   │           │   ├── ProductMedia.java
 │   │   │   │           │   ├── Role.java
+│   │   │   │           │   ├── Seller.java
 │   │   │   │           │   └── User.java
 │   │   │   │           ├── exception/
 │   │   │   │           │   ├── CategoryNotFoundException.java
@@ -85,16 +77,22 @@ Ecommerce Project using Java/
 │   │   │   │           │   └── UserRepository.java
 │   │   │   │           ├── service/
 │   │   │   │           │   ├── AuthService.java
+│   │   │   │           │   ├── CatalogAnalyticsService.java
+│   │   │   │           │   ├── CatalogAnalyticsServiceImpl.java
 │   │   │   │           │   ├── CategoryService.java
+│   │   │   │           │   ├── ConcurrentCatalogReader.java
+│   │   │   │           │   ├── OrderService.java
 │   │   │   │           │   ├── ProductPricingInitializer.java
 │   │   │   │           │   ├── ProductService.java
-│   │   │   │           │   └── RazorpayPaymentService.java
+│   │   │   │           │   ├── RazorpayPaymentService.java
+│   │   │   │           │   └── StockService.java
 │   │   │   │           ├── serviceImpl/
 │   │   │   │           │   ├── CategoryServiceImpl.java
 │   │   │   │           │   └── ProductServiceImpl.java
 │   │   │   │           ├── utils/
 │   │   │   │           │   ├── DeliveryChargeCalculator.java
-│   │   │   │           │   └── FileUploadService.java
+│   │   │   │           │   ├── FileUploadService.java
+│   │   │   │           │   └── ProductPricing.java
 │   │   │   │           └── EasycartBackendApplication.java
 │   │   │   └── resources/
 │   │   │       ├── application.properties
@@ -103,20 +101,24 @@ Ecommerce Project using Java/
 │   │       └── java/
 │   │           └── EasyCart/
 │   │               └── Backend/
-│   │                   └── EasycartBackendApplicationTests.java
-│   ├── uploads/
-│   │   ├── 1b3b4a97-8010-4100-94c1-dd99f1a9e56c.jpeg
-│   │   ├── iphone16pro.png
-│   │   ├── iphone18duo.png
-│   │   ├── lenovo-loq-rtx5050.png
-│   │   ├── logo.png
-│   │   ├── nike-airmax-red.png
-│   │   ├── oneplus-nord-ce5.png
-│   │   ├── samsung-s26-ultra.png
-│   │   └── sony-headphones.png
+│   │                   ├── AuthControllerWebMvcTest.java
+│   │                   ├── AuthServiceTest.java
+│   │                   ├── DeliveryChargeCalculatorTest.java
+│   │                   ├── EasycartBackendApplicationTests.java
+│   │                   ├── GlobalExceptionHandlerTest.java
+│   │                   ├── GlobalExceptionHandlerWebMvcTest.java
+│   │                   ├── JwtFilterTest.java
+│   │                   ├── JwtServiceTest.java
+│   │                   ├── OrderServiceTest.java
+│   │                   ├── ProductBinControllerTest.java
+│   │                   ├── ProductControllerWebMvcTest.java
+│   │                   ├── ProductPricingTest.java
+│   │                   └── StockServiceTest.java
+│   ├── uploads/ [media omitted]
+│   ├── .dockerignore
 │   ├── .gitattributes
 │   ├── .gitignore
-│   ├── HELP.md
+│   ├── Dockerfile
 │   ├── JDBC_SETUP.md
 │   ├── mvnw
 │   ├── mvnw.cmd
@@ -138,6 +140,7 @@ Ecommerce Project using Java/
 │   │   │   ├── sony-headphones.png
 │   │   │   └── vite.svg
 │   │   ├── components/
+│   │   │   ├── components.test.jsx
 │   │   │   ├── Footer.jsx
 │   │   │   ├── HeroSlider.jsx
 │   │   │   ├── Navbar.jsx
@@ -186,16 +189,20 @@ Ecommerce Project using Java/
 │   │   │   ├── cartService.js
 │   │   │   ├── orderService.js
 │   │   │   ├── pricing.js
+│   │   │   ├── pricing.test.js
 │   │   │   ├── productService.js
 │   │   │   └── resolveProductImage.js
+│   │   ├── test/
+│   │   │   └── setup.js
 │   │   ├── utils/
 │   │   │   ├── deliveryCharge.js
-│   │   │   └── productSearch.js
+│   │   │   ├── deliveryCharge.test.js
+│   │   │   ├── productSearch.js
+│   │   │   └── productSearch.test.js
 │   │   ├── App.css
 │   │   ├── App.jsx
 │   │   ├── index.css
-│   │   ├── main.jsx
-│   │   └── SellerProfile.jsx
+│   │   └── main.jsx
 │   ├── .gitignore
 │   ├── .oxlintrc.json
 │   ├── index.html
@@ -203,30 +210,9 @@ Ecommerce Project using Java/
 │   ├── package.json
 │   ├── README.md
 │   └── vite.config.js
-├── uploads/
-│   ├── 244379f0-603a-4567-9af3-31dda2be9d29.png
-│   ├── 6e919206-0688-49ea-aa46-d74fe74d1bcf.png
-│   ├── bf691632-9afe-429b-ad5e-50af0ba30e83.png
-│   ├── iphone16pro.png
-│   ├── lenovo-loq-rtx5050.png
-│   ├── logo.png
-│   ├── nike-airmax-red.png
-│   ├── oneplus-nord-ce5.png
-│   ├── samsung-s26-ultra.png
-│   └── sony-headphones.png
+├── uploads/ [media omitted]
+├── .gitignore
 ├── PROJECT_STRUCTURE.md
-└── README.md
+├── README.md
+└── render.yaml
 ```
-
-## Main areas
-
-- `easycart-frontend/src/pages/` contains buyer, seller, and admin screens.
-- `easycart-frontend/src/components/` contains reusable interface elements.
-- `easycart-frontend/src/context/` holds shared authentication, cart, product, theme, toast, and wishlist state.
-- `easycart-frontend/src/services/` contains API clients and frontend service helpers.
-- `easycart-backend/src/main/java/EasyCart/Backend/controller/` exposes REST endpoints.
-- `easycart-backend/src/main/java/EasyCart/Backend/service/` and `serviceImpl/` contain business logic.
-- `easycart-backend/src/main/java/EasyCart/Backend/repository/` contains direct JDBC database access.
-- `easycart-backend/src/main/java/EasyCart/Backend/entity/` contains application data models.
-- `easycart-backend/src/main/resources/schema.sql` defines the MySQL tables created by the application.
-- `easycart-backend/uploads/` and root `uploads/` contain uploaded or bundled media used during local development.

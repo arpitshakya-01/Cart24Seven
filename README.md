@@ -1,5 +1,7 @@
 # Cart24Seven - E-commerce Marketplace
 
+[![CI](https://github.com/arpitshakya-01/Cart24Seven/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/arpitshakya-01/Cart24Seven/actions/workflows/ci.yml)
+
 Cart24Seven is a full-stack marketplace where buyers browse and order products, sellers manage products and orders, and administrators manage the marketplace.
 
 ### Problem statement
@@ -172,6 +174,28 @@ $env:CART24SEVEN_ADMIN_NAME = "Site Administrator"
 Choose a password of at least 8 characters. While these bootstrap variables are set, the configured password is applied again each time the backend starts. After the admin account has been created, remove or clear the bootstrap email and password if you do not want startup to reset that account's password. Do not write the real password into this README or commit it to GitHub.
 
 The account whose email matches CART24SEVEN_ADMIN_EMAIL is the protected primary admin. The admin user API rejects attempts to edit, demote, or delete it, and the admin screen disables those controls. Change its configured details through the Render backend environment. If the bootstrap email is blank, all existing ADMIN accounts are protected from user-management changes as a fail-safe.
+
+## Running tests
+
+Run these commands from the project root:
+
+```bash
+cd easycart-backend && ./mvnw test
+cd ../easycart-frontend && npm ci && npm run lint && npm test && npm run build
+```
+
+Backend tests use JUnit and Mockito for service logic and Spring MVC slice tests for HTTP and role access. Frontend tests use Vitest and Testing Library for utilities, components, and role-based routing; neither suite requires a live database or the deployed site.
+
+## Team
+
+Fill in each row with the actual contributor details and module ownership before review.
+
+| Name | GitHub | Role | Modules |
+|---|---|---|---|
+| [Member 1 name] | [GitHub username] | Backend tests | Backend services and utilities |
+| [Member 2 name] | [GitHub username] | Security tests | Controllers, authentication, and authorization |
+| [Member 3 name] | [GitHub username] | Frontend tests | UI components, routing, and utilities |
+| [Member 4 name] | [GitHub username] | CI and documentation | Workflow, build configuration, project docs |
 
 ### Account registration
 

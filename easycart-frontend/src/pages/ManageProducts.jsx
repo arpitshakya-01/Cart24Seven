@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Package, PlusCircle, Pencil, Trash2, ShieldCheck, RotateCcw, Archive } from "lucide-react";
 import { useProducts } from "../context/ProductContext";
@@ -13,13 +13,13 @@ function ManageProducts() {
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(true);
     const [view, setView] = useState("active");
-    const refresh = async () => {
+    const refresh = useCallback(async () => {
         setLoading(true); setError("");
         try { setProducts(admin ? await getAllProductsForAdmin() : await getSellerProducts()); }
         catch (e) { setError(e.response?.data?.message || "Products could not be loaded."); }
         finally { setLoading(false); }
-    };
-    useEffect(() => { refresh(); }, [role]);
+    }, [admin]);
+    useEffect(() => { refresh(); }, [refresh]);
     const remove = async (id) => { if (!window.confirm("Move this product to the product bin? You can restore it later.")) return; try { await deleteProduct(id); await refresh(); } catch { window.alert("Product could not be moved to the bin."); } };
     const restore = async (id) => { try { await restoreProduct(id); await refresh(); } catch (e) { setError(e.response?.data?.message || "Product could not be restored."); } };
     const verify = async (product) => { try { await updateHsnVerification(product.id, !product.hsnVerified); await refresh(); } catch (e) { setError(e.response?.data?.message || "HSN status could not be updated."); } };
