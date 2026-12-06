@@ -28,7 +28,7 @@ export default function EditProduct() {
         getProduct(id).then((data) => { if (active) setProduct(data); })
             .catch((requestError) => { if (active) setError(requestError.response?.data?.message || "Product could not be loaded."); });
         return () => { active = false; };
-    }, [id]);
+    }, [id, getProduct]);
     const change = (event) => {
         const { name, value } = event.target;
         setProduct((current) => ({ ...current, [name]: value }));
